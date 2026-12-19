@@ -55,10 +55,13 @@ const SG = (() => {
 
   /* ---------------- routing ---------------- */
   const routes = {};
+  // Addresses are plain paths (/survey/team). The local preview server cannot serve them, so it keeps #/team.
+  const ROOT = new URL(document.baseURI).pathname, HASH = /^(localhost|127\.0\.0\.1|)$/.test(location.hostname);
+  const href = (name, qs) => (HASH ? '#/' : ROOT) + (name === 'home' ? '' : name) + (qs ? '?' + qs : '');
   const parseHash = () => {
-    const h = location.hash.replace(/^#\/?/, '');
-    const [path, qs] = h.split('?');
-    return { route: path || 'home', params: new URLSearchParams(qs || '') };
+    if (HASH) { const [path, qs] = location.hash.replace(/^#\/?/, '').split('?'); return { route: path || 'home', params: new URLSearchParams(qs || '') }; }
+    const path = location.pathname.slice(ROOT.length).replace(/(index)?\.html$/, '').replace(/\/$/, '');
+    return { route: path || 'home', params: new URLSearchParams(location.search) };
   };
   const go = () => {
     const { route, params } = parseHash();
@@ -73,10 +76,19 @@ const SG = (() => {
   const setParams = (name, obj) => {
     const p = new URLSearchParams();
     for (const [k, v] of Object.entries(obj)) if (v !== '' && v != null) p.set(k, v);
-    const s = p.toString();
-    history.replaceState(null, '', `#/${name === 'home' ? '' : name}${s ? '?' + s : ''}`);
+    history.replaceState(null, '', href(name, p.toString()));
   };
-  window.addEventListener('hashchange', go);
+  if (HASH) window.addEventListener('hashchange', go);
+  else {
+    // an old address with #/ still opens, and links written as #/route move to the path without loading the page again
+    const fromHash = h => ROOT + h.replace(/^#\/?/, '');
+    if (location.hash.startsWith('#/')) history.replaceState(null, '', fromHash(location.hash));
+    window.addEventListener('popstate', go);
+    document.addEventListener('click', e => {
+      const a = e.target.closest && e.target.closest('a[href^="#/"]'); if (!a || e.metaKey || e.ctrlKey || e.shiftKey || e.button) return;
+      e.preventDefault(); history.pushState(null, '', fromHash(a.getAttribute('href'))); go();
+    });
+  }
   window.addEventListener('DOMContentLoaded', go);
 
   /* ---------------- scene panel: a photograph whose objects and relations respond ----------------

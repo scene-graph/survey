@@ -24,7 +24,7 @@
     o.onpointerenter = () => { clearInterval(timer); }; o.onpointerleave = () => { if (auto) cycle(); };
   }
   // the chosen author comes to the front of the ring by the shorter way round
-  function choose(i) { sel = i; let d = (-i * STEP - target) % (Math.PI * 2); if (d > Math.PI) d -= Math.PI * 2; if (d < -Math.PI) d += Math.PI * 2; target += d; card(); history.replaceState(null, '', '#/team?a=' + encodeURIComponent(TEAM[i].name)); if (reduce) { rot = target; grow = 1; place(); } }
+  function choose(i) { sel = i; let d = (-i * STEP - target) % (Math.PI * 2); if (d > Math.PI) d -= Math.PI * 2; if (d < -Math.PI) d += Math.PI * 2; target += d; card(); SG.setParams('team', { a: TEAM[i].name }); if (reduce) { rot = target; grow = 1; place(); } }
   function cycle() { clearInterval(timer); if (!reduce) timer = setInterval(() => { if ($('#view-team').hidden) return; choose((sel + 1) % N); }, 4200); }
   function place() {
     const o = $('#orbit'), W = o.clientWidth, H = o.clientHeight, cx = W / 2, cy = H * .44, rx = W * .38 * grow, ry = H * .25 * grow;
