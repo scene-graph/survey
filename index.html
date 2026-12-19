@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rethinking Scene Graphs in the Foundation Model Era</title>
+<meta name="description" content="A survey of scene graphs of images, text, videos, 3D scenes, and 4D sequences, from visual relations to world-state abstractions.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,300..800&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/site.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="bar">
+  <a class="brand" href="#/" aria-label="Scene graph survey, home">
+    <svg viewBox="0 0 40 40" width="34" height="34" aria-hidden="true"><g fill="none" stroke="#8D7FA8" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M11 3H3v8M29 3h8v8M11 37H3v-8M29 37h8v-8"/></g><g stroke="#F3ECF7" stroke-width="2.2" stroke-linecap="round"><path d="M20 18.5 11 11.5M20 18.5 29.5 11M20 18.5 10.5 28.5M20 18.5 29.5 28.5M10.5 28.5h19"/></g><circle cx="20" cy="18.5" r="4.6" fill="#6FA8FF"/><circle cx="11" cy="11.5" r="3.2" fill="#35D0BA"/><circle cx="29.5" cy="11" r="3.2" fill="#B48CFF"/><circle cx="10.5" cy="28.5" r="3.6" fill="#FF5C8A"/><circle cx="29.5" cy="28.5" r="3.6" fill="#FFB238"/></svg>
+    <span>Scene Graphs<small>Survey</small></span>
+  </a>
+  <nav aria-label="Sections">
+    <a href="#/" data-route="home">Survey</a>
+    <a href="#/atlas" data-route="atlas">Atlas of works</a>
+    <a href="#/team" data-route="team">Team</a>
+    <a href="#/contribute" data-route="contribute">Contribute</a>
+  </nav>
+</header>
+
+<main id="main">
+
+<!-- ============================== SURVEY ============================== -->
+<section class="view" id="view-home" hidden>
+  <div class="hero">
+    <h1>Rethinking Scene Graphs in the Foundation Model Era: From Visual Relations to World-State Abstractions</h1>
+    <p class="hero-authors" id="hero-authors"></p>
+    <p class="hero-affil" id="hero-affil"></p>
+    <div class="actions">
+      <span class="btn ghost" aria-disabled="true" title="The arXiv link will be added when the preprint is posted">Preprint coming soon</span>
+      <a class="btn" href="https://github.com/scene-graph/Awesome-Scene-Graph-Generation" target="_blank" rel="noopener">Paper list on GitHub</a>
+      <a class="btn primary" id="explore" href="#/atlas">Explore the atlas of works</a>
+    </div>
+  </div>
+
+  <section class="band" id="line">
+    <h2>One world, many scene graphs</h2>
+    <div class="worldmap" id="worldmap"></div>
+    <div class="stage" id="stage"></div>
+  </section>
+
+  <section class="band" id="levels">
+    <h2>State sufficiency</h2>
+    <div class="suff" id="suff"></div>
+  </section>
+
+  <section class="band" id="findings">
+    <h2>Findings</h2>
+    <div class="findings">
+      <p><b>Construction.</b> Foundation models supply the vocabulary and the commonsense knowledge. Associating entities across observations and updating their states remain open.</p>
+      <p><b>Use.</b> Controlled comparisons show that scene graphs contribute to retrieval, question answering, generation, and simulated navigation. In the few studies that test it, a model that reads the scene graph alone scores lower than one that reads the raw input.</p>
+      <p><b>Evaluation.</b> Existing metrics measure agreement with sparse annotation, and no standard protocol tests consistency across views or the correctness of updates.</p>
+    </div>
+  </section>
+
+  <section class="band cite-band">
+    <h2>Citation</h2>
+    <pre class="bibtex" id="bibtex">@article{wu2026rethinking,
+  title  = {Rethinking Scene Graphs in the Foundation Model Era: From Visual Relations to World-State Abstractions},
+  author = {Wu, Shengqiong and Yang, Michael Ying and Chen, Long and Dai, Angela and Krishna, Ranjay and Fei, Hao},
+  year   = {2026}
+}</pre>
+    <button class="btn" id="copy-bib">Copy BibTeX</button>
+  </section>
+</section>
+
+<!-- ============================== ATLAS ============================== -->
+<section class="view atlas" id="view-atlas" hidden>
+  <canvas id="helix" aria-label="Spiral of works on scene graphs, one turn per year"></canvas>
+  <div class="atlas-search">
+    <label class="sr" for="q">Search works</label>
+    <input id="q" type="search" placeholder="Search authors, institutions, titles" autocomplete="off" spellcheck="false">
+    <div class="scope" role="group" aria-label="Search in">
+      <button data-scope="all" aria-pressed="true">Everything</button>
+      <button data-scope="author" aria-pressed="false">Authors</button>
+      <button data-scope="inst" aria-pressed="false">Institutions</button>
+    </div>
+    <div class="results" id="results" hidden></div>
+  </div>
+  <nav class="kwpanel" id="kwpanel" aria-label="Keywords"></nav>
+  <aside class="yearpanel" id="yearpanel" aria-live="polite"></aside>
+  <aside class="detail" id="detail" hidden></aside>
+  <div class="tip" id="tip" hidden></div>
+  <div class="scrub" id="scrub">
+    <canvas id="hist" height="56"></canvas>
+    <div class="bigyear" id="bigyear">2024</div>
+  </div>
+  <p class="atlas-hint" id="atlas-hint">Scroll or drag to travel through the years. Click a tile to open a work.</p>
+</section>
+
+<!-- ============================== TEAM ============================== -->
+<section class="view" id="view-team" hidden>
+  <div class="page-head">
+    <h1>Team</h1>
+  </div>
+  <div class="crew">
+    <div class="orbit" id="orbit" aria-label="The authors"></div>
+    <article class="who" id="who" aria-live="polite"></article>
+  </div>
+</section>
+
+<!-- ============================== CONTRIBUTE ============================== -->
+<section class="view" id="view-contribute" hidden>
+  <div class="page-head">
+    <h1>Contribute</h1>
+  </div>
+  <div class="contrib">
+    <div class="contrib-form">
+      <div class="ways" role="tablist" aria-label="Kind of contribution">
+        <button role="tab" data-way="add" aria-selected="true">Add a paper</button>
+        <button role="tab" data-way="fix">Correct an entry</button>
+        <button role="tab" data-way="other">Suggest a dataset or benchmark</button>
+      </div>
+      <form id="cform" novalidate></form>
+    </div>
+    <aside class="contrib-side">
+            <canvas id="mini-helix" width="520" height="300" aria-label="Preview of where the entry lands in the spiral"></canvas>
+      <p class="mini-cap" id="mini-cap">Fill in the year and the classification, and the tile appears where the atlas would place it.</p>
+      <pre class="json" id="json"></pre>
+      <div class="actions">
+        <button class="btn" id="copy-json">Copy JSON</button>
+        <button class="btn" id="dl-json">Download JSON</button>
+        <a class="btn primary" id="open-issue" target="_blank" rel="noopener">Open a GitHub issue</a>
+      </div>
+      <p class="fine">"Open a GitHub issue" opens github.com with the entry filled in. Nothing is sent until you submit it there.</p>
+    </aside>
+  </div>
+  <section class="band rules">
+    <h2>What we include</h2>
+    <div class="findings">
+      <p><b>In scope.</b> Works that build, maintain, use, or evaluate an explicit scene graph of an image, a text, a video, a 3D scene, or a 4D sequence, and datasets and benchmarks for these.</p>
+      <p><b>Checked.</b> Title, authors, venue, and year are checked against the published version or the arXiv record. Withdrawn papers and papers without real experiments are not listed.</p>
+      <p><b>Classified.</b> Each entry states the spatial scope, the temporal scope, and the functional role of its scene graph, so that it finds its place in the atlas.</p>
+    </div>
+  </section>
+</section>
+
+</main>
+<footer class="foot">
+  <span>Rethinking Scene Graphs in the Foundation Model Era, 2026.</span>
+</footer>
+<script src="js/core.js"></script>
+<script src="js/world.js"></script>
+<script src="js/demos.js"></script>
+<script src="js/atlas.js"></script>
+<script src="js/team.js"></script>
+<script src="js/contribute.js"></script>
+</body>
+</html>
