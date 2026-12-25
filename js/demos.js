@@ -245,8 +245,17 @@
     draw();
   }
 
+  /* ---------- the film: plays in place with sound, and shows its first picture again at the end ---------- */
+  function film() {
+    const box = $('#film'), v = $('video', box), b = $('button', box);
+    b.addEventListener('click', () => { b.hidden = true; v.controls = true; v.play().catch(() => { }); v.focus(); });
+    v.addEventListener('contextmenu', e => e.preventDefault());   // no "save video as"
+    v.addEventListener('ended', () => { if (document.fullscreenElement) document.exitFullscreen(); v.controls = false; b.hidden = false; v.load(); });
+    new IntersectionObserver(() => { if (!v.offsetParent) v.pause(); }).observe(box);   // another page of the site is open
+  }
+
   route('home', () => {
-    if (built) return; built = true;
+    if (built) return; built = true; film();
     SG.load('papers').then(P => { $('#explore').textContent = `Explore ${P.length} works`; }).catch(() => { });
     const insts = [...new Set(TEAM.map(t => t.inst))];
     $('#hero-authors').innerHTML = TEAM.map(t => `<a href="#/team?a=${encodeURIComponent(t.name)}">${esc(t.name)}<sup>${insts.indexOf(t.inst) + 1}</sup></a>`).join('');
